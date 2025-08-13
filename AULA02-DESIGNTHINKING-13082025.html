@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Thinking para Alunos: Guia Completo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB;
+            color: #1F2937;
+        }
+        .text-primary { color: #06B6D4; }
+        .bg-primary { background-color: #06B6D4; }
+        .border-primary { border-color: #06B6D4; }
+        .text-secondary { color: #FCD34D; }
+        .bg-secondary { background-color: #FCD34D; }
+
+        /* Estilos para o infográfico do processo */
+        .process-step {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .process-card {
+            background-color: #FFFFFF;
+            border-radius: 0.75rem; /* rounded-lg */
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); /* shadow-lg */
+            padding: 1.5rem; /* p-6 */
+            border-top-width: 0.25rem; /* border-t-4 */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .process-arrow {
+            width: 100%;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .process-arrow::after {
+            content: '👇'; /* Unicode arrow */
+            font-size: 2.5rem; /* text-4xl */
+            color: #9CA3AF; /* gray-400 */
+        }
+
+        @media (min-width: 768px) { /* md */
+            .process-arrow {
+                width: 2rem;
+                height: 100%;
+                flex-direction: column;
+            }
+            .process-arrow::after {
+                content: '👉'; /* Unicode arrow */
+                font-size: 2.5rem;
+            }
+            .grid-flow-col-dense .process-step:nth-child(even) .process-arrow {
+                display: none; /* Hide horizontal arrows on desktop for vertical flow */
+            }
+        }
+        @media (min-width: 1024px) { /* lg */
+            .process-arrow {
+                width: 100%; /* Reset for row layout */
+                height: 2rem;
+                flex-direction: row;
+            }
+            .process-arrow::after {
+                content: '👉'; /* Unicode arrow */
+            }
+            .grid-flow-col-dense .process-step:nth-child(even) .process-arrow {
+                 display: flex; /* Show horizontal arrows for row layout */
+            }
+        }
+
+        /* Loopback arrow for iterative process */
+        .loopback-arrow {
+            position: absolute;
+            bottom: -5rem; /* Adjust as needed */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%; /* Width of the loop */
+            height: 5rem; /* Height of the loop */
+            border-left: 3px solid #6B7280; /* gray-500 */
+            border-bottom: 3px solid #6B7280;
+            border-radius: 0 0 0 50px; /* Adjust border-radius to make it look curved */
+            z-index: 0;
+            display: none; /* Hidden by default for mobile */
+        }
+
+        .loopback-arrow::before {
+            content: '👆'; /* Arrow pointing up */
+            font-size: 2rem;
+            color: #6B7280;
+            position: absolute;
+            top: -2.5rem; /* Position the arrow head */
+            left: -1rem; /* Adjust to align with the curve */
+        }
+
+        @media (min-width: 768px) {
+            .loopback-arrow {
+                display: block;
+                bottom: -8rem; /* Adjust for larger screens */
+                height: 8rem;
+                width: 90%;
+            }
+            .loopback-arrow::before {
+                top: -2.5rem;
+                left: -1rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased leading-relaxed">
+
+    <header class="bg-gradient-to-r from-cyan-500 to-emerald-500 text-white py-16 text-center shadow-lg">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4">
+                🚀 Design Thinking para Alunos
+            </h1>
+            <p class="text-xl md:text-2xl font-light max-w-3xl mx-auto">
+                Desvende o método que te ajuda a resolver problemas de forma criativa e centrada nas pessoas!
+            </p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 md:py-16 lg:py-20">
+
+        <section class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6 text-center">O Que é Design Thinking?</h2>
+            <p class="text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center">
+                O Design Thinking é uma abordagem de resolução de problemas focada no ser humano. Em vez de partir diretamente para uma solução, ele nos convida a entender profundamente o problema a partir da perspectiva de quem o vivencia. É um processo não linear, flexível e iterativo, que valoriza a criatividade, a colaboração e a experimentação.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center mt-4 mb-8">
+                Para um aluno, isso significa ir além da resposta "certa" e aprender a pensar de forma inovadora para desafios acadêmicos, pessoais ou até sociais.
+            </p>
+        </section>
+
+        <section class="mb-24 relative">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12 text-center">O Processo do Design Thinking: Um Infográfico</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-y-12 md:gap-y-0 md:gap-x-8 lg:gap-x-4 max-w-7xl mx-auto">
+                
+                <!-- Fase 1: Empatizar -->
+                <div class="process-step">
+                    <div class="process-card border-t-4 border-[#FF6B6B]">
+                        <div class="text-5xl mb-4">💖</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">1. Empatizar</h3>
+                        <p class="text-gray-600">Compreenda as pessoas e suas necessidades.</p>
+                    </div>
+                    <div class="process-arrow mt-4 md:mt-0 lg:mt-4 md:col-span-1 lg:col-span-1"></div>
+                </div>
+
+                <!-- Fase 2: Definir -->
+                <div class="process-step">
+                    <div class="process-card border-t-4 border-[#4D96FF]">
+                        <div class="text-5xl mb-4">🎯</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">2. Definir</h3>
+                        <p class="text-gray-600">Sintetize o problema a ser resolvido.</p>
+                    </div>
+                    <div class="process-arrow mt-4 md:mt-0 lg:mt-4 md:col-span-1 lg:col-span-1"></div>
+                </div>
+
+                <!-- Fase 3: Idear -->
+                <div class="process-step">
+                    <div class="process-card border-t-4 border-[#FFD166]">
+                        <div class="text-5xl mb-4">💡</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">3. Idear</h3>
+                        <p class="text-gray-600">Gere muitas soluções criativas.</p>
+                    </div>
+                    <div class="process-arrow mt-4 md:mt-0 lg:mt-4 md:col-span-1 lg:col-span-1"></div>
+                </div>
+
+                <!-- Fase 4: Prototipar -->
+                <div class="process-step">
+                    <div class="process-card border-t-4 border-[#06D6A0]">
+                        <div class="text-5xl mb-4">🛠️</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">4. Prototipar</h3>
+                        <p class="text-gray-600">Crie versões simples das soluções.</p>
+                    </div>
+                    <div class="process-arrow mt-4 md:mt-0 lg:mt-4 md:col-span-1 lg:col-span-1"></div>
+                </div>
+
+                <!-- Fase 5: Testar -->
+                <div class="process-step">
+                    <div class="process-card border-t-4 border-[#118AB2]">
+                        <div class="text-5xl mb-4">✅</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">5. Testar</h3>
+                        <p class="text-gray-600">Obtenha feedback e refine as soluções.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="loopback-arrow"></div>
+            <p class="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto text-center mt-20">
+                O Design Thinking é um ciclo contínuo! O feedback da fase de Testar pode levar você de volta a qualquer fase anterior para refinar o problema, gerar novas ideias ou aprimorar seu protótipo.
+            </p>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-8 text-center">As 5 Fases do Design Thinking em Detalhe</h2>
+            <p class="text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center mb-10">
+                Vamos explorar cada fase com um exemplo prático para um aluno:
+                "Como podemos melhorar a experiência de estudo dos alunos em casa?"
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-[#FF6B6B] flex flex-col h-full">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">1. Empatizar ❤️</h3>
+                    <p class="text-gray-700 mb-4">
+                        <strong class="text-primary">O que é?</strong> É a fase de se colocar no lugar do outro. Entender profundamente as necessidades, dores, desejos e o contexto da pessoa para quem você está criando a solução. Esqueça suas próprias premissas por um momento.
+                    </p>
+                    <p class="text-gray-700 mb-4 flex-grow">
+                        <strong class="text-primary">Como fazer?</strong>
+                        <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                            <li>Observação: Veja como os alunos estudam em casa. Quais são seus hábitos?</li>
+                            <li>Entrevistas: Converse com colegas, perguntando sobre suas rotinas, dificuldades e o que os ajuda a estudar.</li>
+                            <li>Diário de Experiência: Peça para alguém registrar um dia de estudo, anotando sentimentos e desafios.</li>
+                            <li>Mapa da Empatia: Ferramenta visual para consolidar o que o usuário "vê, ouve, pensa, sente, fala e faz".</li>
+                        </ul>
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded-md mt-auto">
+                        <p class="font-semibold text-gray-800 mb-2">Exemplo para o Aluno:</p>
+                        <p class="text-gray-600">
+                            Você entrevista um colega, a Maria, e ela revela que sua maior frustração é a distração constante com o celular e a falta de motivação quando estuda sozinha por longos períodos. Ela também menciona que o ambiente de casa é barulhento.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-[#4D96FF] flex flex-col h-full">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">2. Definir 🎯</h3>
+                    <p class="text-gray-700 mb-4">
+                        <strong class="text-primary">O que é?</strong> Depois de coletar muitas informações, é hora de sintetizá-las e definir o problema real que você quer resolver. A ideia é transformar as dores em um desafio claro e acionável.
+                    </p>
+                    <p class="text-gray-700 mb-4 flex-grow">
+                        <strong class="text-primary">Como fazer?</strong>
+                        <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                            <li>Sintetizar Dados: Agrupe as informações por temas, procurando padrões nas dores e necessidades.</li>
+                            <li>Criar Personas: Desenvolva um perfil detalhado do seu usuário típico (ex: "A Maria, a aluna dedicada, mas com dificuldade de foco").</li>
+                            <li>Declaração do Problema (Ponto de Vista): Formule uma frase que resuma o desafio. Ex: "Como podemos ajudar [Nome da Pessoa] a [Necessidade] porque [Insight/Razão Profunda]?"</li>
+                        </ul>
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded-md mt-auto">
+                        <p class="font-semibold text-gray-800 mb-2">Exemplo para o Aluno:</p>
+                        <p class="text-gray-600">
+                            Com base nas entrevistas, você define: "Como podemos ajudar a Maria a manter o foco e a motivação ao estudar em casa, já que ela se distrai facilmente com o celular e sente falta de interação?"
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-[#FFD166] flex flex-col h-full">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">3. Idear ✨</h3>
+                    <p class="text-gray-700 mb-4">
+                        <strong class="text-primary">O que é?</strong> Hora de soltar a criatividade! O objetivo é gerar o maior número possível de ideias para resolver o problema definido, sem filtros ou julgamentos. Pense fora da caixa!
+                    </p>
+                    <p class="text-gray-700 mb-4 flex-grow">
+                        <strong class="text-primary">Como fazer?</strong>
+                        <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                            <li>Brainstorming: Reúna-se com outras pessoas e anote todas as ideias que surgirem. Não critique!</li>
+                            <li>Crazy 8s: Dobre uma folha em 8 e desenhe 8 ideias diferentes em 8 minutos.</li>
+                            <li>Pensamento Divergente: Explore muitas direções antes de convergir para as melhores ideias.</li>
+                        </ul>
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded-md mt-auto">
+                        <p class="font-semibold text-gray-800 mb-2">Exemplo para o Aluno:</p>
+                        <p class="text-gray-600">
+                            Para ajudar a Maria, as ideias incluem: um app de Pomodoro com bloqueio de apps; um grupo de estudo virtual com metas diárias; "cápsulas de foco" com essências aromáticas; uma estação de estudo modular personalizável; ou um sistema de "parceiro de estudo" online.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-[#06D6A0] flex flex-col h-full">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">4. Prototipar 🛠️</h3>
+                    <p class="text-gray-700 mb-4">
+                        <strong class="text-primary">O que é?</strong> É o momento de dar forma às suas melhores ideias. Crie uma versão simplificada, tangível e de baixo custo da sua solução. O protótipo não precisa ser perfeito, apenas bom o suficiente para ser testado.
+                    </p>
+                    <p class="text-gray-700 mb-4 flex-grow">
+                        <strong class="text-primary">Como fazer?</strong>
+                        <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                            <li>Desenhos e Rascunhos: Desenhe telas de um aplicativo, esboços de um produto.</li>
+                            <li>Maquetes de Papel: Use materiais simples para criar um modelo físico.</li>
+                            <li>Storyboards: Crie uma sequência de quadros mostrando como a solução funcionaria na prática.</li>
+                            <li>Simulações: Atue como se a solução estivesse funcionando para entender o fluxo.</li>
+                        </ul>
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded-md mt-auto">
+                        <p class="font-semibold text-gray-800 mb-2">Exemplo para o Aluno:</p>
+                        <p class="text-gray-600">
+                            Você decide prototipar o app de Pomodoro. Você desenha rapidamente as telas principais: a tela inicial com o timer, a tela de configuração do bloqueio de apps e uma tela de "parceiro de estudo" onde Maria pode se conectar com outros alunos para estudar em sincronia.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-[#118AB2] flex flex-col h-full">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">5. Testar ✅</h3>
+                    <p class="text-gray-700 mb-4">
+                        <strong class="text-primary">O que é?</strong> A fase final (por enquanto!). Apresente seu protótipo aos usuários reais (ou similares) e colete feedback. Isso é crucial para entender o que funciona, o que não funciona e o que pode ser melhorado.
+                    </p>
+                    <p class="text-gray-700 mb-4 flex-grow">
+                        <strong class="text-primary">Como fazer?</strong>
+                        <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                            <li>Testes de Usabilidade: Peça ao usuário para interagir com o protótipo e observe suas reações.</li>
+                            <li>Sessões de Feedback: Faça perguntas abertas para entender a percepção do usuário.</li>
+                            <li>Coletar Dados: Anote os pontos fortes, os pontos fracos e as sugestões de melhoria.</li>
+                        </ul>
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded-md mt-auto">
+                        <p class="font-semibold text-gray-800 mb-2">Exemplo para o Aluno:</p>
+                        <p class="text-gray-600">
+                            Você mostra os desenhos do app para a Maria e outros colegas. Eles adoram a ideia da gamificação e do parceiro de estudo. No entanto, sugerem que o app inclua lembretes para alongar durante as pausas e que tenha opções de "sons ambientes" para ajudar a bloquear o barulho da casa.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-gray-400 flex flex-col h-full lg:col-span-1 lg:col-start-2">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">🔄 O Processo é Iterativo!</h3>
+                    <p class="text-gray-700 mb-4 flex-grow">
+                        O mais importante no Design Thinking é que ele não é um processo linear. O feedback da fase de Teste pode te levar de volta a qualquer uma das fases anteriores:
+                    </p>
+                    <ul class="list-disc list-inside ml-4 mt-2 text-gray-700 space-y-1 mb-4">
+                        <li>Se o problema não foi bem resolvido, talvez você precise Empatizar ou Definir novamente.</li>
+                        <li>Se o protótipo não funcionou, talvez precise Idear novas soluções ou Prototipar de forma diferente.</li>
+                    </ul>
+                    <p class="text-gray-700">
+                        É um ciclo contínuo de aprendizado, aprimoramento e inovação.
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded-md mt-auto">
+                        <p class="font-semibold text-gray-800 mb-2">Exemplo para o Aluno:</p>
+                        <p class="text-gray-600">
+                            Com base nos feedbacks, você volta para a fase de Idear para pensar em como implementar os "sons ambientes" e os lembretes de alongamento. Depois, você Prototipa essas novas funcionalidades e as Testa novamente.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6 text-center">Por Que o Design Thinking é Incrível para Alunos?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-secondary">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Solução de Problemas Reais</h3>
+                    <p class="text-gray-700">
+                        Ajuda a focar em desafios que realmente importam para as pessoas, em vez de criar soluções para problemas que não existem.
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-primary">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Desenvolvimento da Criatividade</h3>
+                    <p class="text-gray-700">
+                        Estimula o pensamento "fora da caixa" e a busca por ideias originais e inovadoras.
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-emerald-500">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Trabalho em Equipe e Colaboração</h3>
+                    <p class="text-gray-700">
+                        É uma metodologia que prospera com a troca de ideias e a construção coletiva.
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-orange-400">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Resiliência e Aprendizado Contínuo</h3>
+                    <p class="text-gray-700">
+                        Ensina que errar é parte do processo e que o feedback é uma oportunidade de melhoria.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center py-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Comece a Praticar!</h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-8">
+                O Design Thinking é uma habilidade que se aprimora com a prática. Escolha um pequeno problema no seu dia a dia (pode ser "organizar minha mochila" ou "lembrar de beber água") e tente aplicar as 5 fases.
+            </p>
+            <a href="#" class="inline-block bg-primary text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-cyan-600 transition duration-300 shadow-md">
+                Comece Sua Jornada de Inovação Agora!
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-300 py-8 text-center text-sm">
+        <p>&copy; 2025 Guia de Design Thinking para Alunos. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
